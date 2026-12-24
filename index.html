@@ -504,11 +504,11 @@
             </svg>
             <span class="control-label" aria-hidden="true">Reset View</span>
           </button>
-          <button class="copy-diagram" type="button" aria-label="Copy to Clipboard" aria-busy="false" disabled>
+          <button class="copy-diagram" type="button" aria-label="Copy as PNG" aria-busy="false" disabled>
             <svg class="copy-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="8" y="3" width="8" height="4" rx="1" /><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
             </svg>
-            <span class="copy-label" aria-hidden="true">Copy to Clipboard</span>
+            <span class="copy-label" aria-hidden="true">Copy as PNG</span>
             <svg class="copy-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
           </button>
           <button class="theme-toggle" type="button" title="현재 밝은 모드 · 다크 모드로 전환" aria-label="현재 밝은 모드 · 다크 모드로 전환" aria-pressed="false">
@@ -1050,7 +1050,7 @@
       const resetCopyFeedback = () => {
         clearTimeout(copyTimer);
         copyButton.classList.remove('copied');
-        copyButton.setAttribute('aria-label', 'Copy to Clipboard');
+        copyButton.setAttribute('aria-label', 'Copy as PNG');
       };
       for (const type of ['pointerdown', 'dblclick', 'keydown']) {
         copyButton.addEventListener(type, event => event.stopPropagation());
@@ -1075,7 +1075,7 @@
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
           if (revision !== copyRevision) return;
           copyButton.classList.add('copied');
-          copyButton.setAttribute('aria-label', 'Copied to Clipboard');
+          copyButton.setAttribute('aria-label', 'PNG copied to clipboard');
           copyTimer = setTimeout(resetCopyFeedback, 1500);
         } catch (error) {
           if (revision === copyRevision) {
